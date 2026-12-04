@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f1a">
+<title>ListenMe – Voice AI for Voice Agents</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icon.svg" alt="" width="32" height="32"><span>ListenMe</span></div>
+  <div class="head-right">
+    <span id="modeChip" class="chip">Demo mode</span>
+    <button id="openSettings" class="ghost" aria-label="Settings">⚙ Settings</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Voice AI, built for voice agents.</h1>
+    <p>S3 Pro speaks. transcribe-stream-2 listens.</p>
+    <div class="specs">
+      <div><b>~90 ms</b><span>to first audio</span></div>
+      <div><b>99.92%</b><span>word accuracy</span></div>
+      <div><b>~$0.88</b><span>per hour of audio</span></div>
+    </div>
+  </section>
+
+  <section class="live">
+    <div class="tile"><span>Last first-audio</span><b id="mFirst">–</b></div>
+    <div class="tile"><span>Audio this session</span><b id="mSecs">0:00</b></div>
+    <div class="tile"><span>Est. cost</span><b id="mCost">$0.0000</b></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="speak" role="tab">S3 Pro · Speak</button>
+    <button class="tab" data-tab="listen" role="tab">Listen</button>
+    <button class="tab" data-tab="agent" role="tab">Voice Agent</button>
+  </nav>
+
+  <section id="speak" class="panel active">
+    <label for="ttsText">Text to speak</label>
+    <textarea id="ttsText" rows="5" placeholder="Type something for S3 Pro to say…">Hi, I'm ListenMe. How can I help you today?</textarea>
+    <div class="row">
+      <button id="btnSpeak" class="primary">▶ Speak</button>
+      <button id="btnStopSpeak" class="ghost">■ Stop</button>
+    </div>
+    <p id="ttsStatus" class="status"></p>
+  </section>
+
+  <section id="listen" class="panel">
+    <div class="row">
+      <button id="btnListen" class="primary">🎤 Start listening</button>
+      <button id="btnClear" class="ghost">Clear</button>
+      <label class="file ghost">Upload audio<input id="fileIn" type="file" accept="audio/*" hidden></label>
+      <button id="btnCopy" class="ghost">Copy</button>
+    </div>
+    <div id="transcript" class="transcript" aria-live="polite"></div>
+    <p id="sttStatus" class="status"></p>
+  </section>
+
+  <section id="agent" class="panel">
+    <div class="row">
+      <button id="btnAgent" class="primary">🎙 Start agent</button>
+      <button id="btnAgentClear" class="ghost">Clear</button>
+    </div>
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <p id="agentStatus" class="status">Talk naturally. The agent listens, replies, and speaks back. Without an LLM URL in Settings it just echoes you.</p>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" id="settingsForm">
+    <h2>Settings</h2>
+    <label>Mode
+      <select name="mode">
+        <option value="demo">Demo (browser built-in speech)</option>
+        <option value="api">API (S3 Pro + transcribe-stream-2)</option>
+      </select>
+    </label>
+    <label>API base URL <input name="baseUrl" placeholder="https://api.your-provider.com"></label>
+    <label>API key <input name="apiKey" type="password" autocomplete="off"></label>
+    <div class="grid2">
+      <label>TTS model <input name="ttsModel"></label>
+      <label>STT model <input name="sttModel"></label>
+      <label>Voice <input name="voice"></label>
+      <label>Language <input name="lang"></label>
+    </div>
+    <h3>Agent brain (optional)</h3>
+    <label>LLM chat-completions URL <input name="llmUrl" placeholder="https://…/v1/chat/completions"></label>
+    <div class="grid2">
+      <label>LLM key <input name="llmKey" type="password" autocomplete="off"></label>
+      <label>LLM model <input name="llmModel"></label>
+    </div>
+    <p class="hint">Keys stay on this device (local storage). For the public website, call your own proxy instead of embedding a key.</p>
+    <div class="row">
+      <button value="save" class="primary">Save</button>
+      <button value="cancel" class="ghost">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="providers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

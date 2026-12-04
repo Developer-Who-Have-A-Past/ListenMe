@@ -1,0 +1,10 @@
+{
+  "name": "ListenMe",
+  "short_name": "ListenMe",
+  "description": "Voice AI for voice agents: S3 Pro text-to-speech and transcribe-stream-2 speech-to-text.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

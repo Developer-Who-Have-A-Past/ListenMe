@@ -1,0 +1,6 @@
+{
+  "appId": "app.listenme.mobile",
+  "appName": "ListenMe",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

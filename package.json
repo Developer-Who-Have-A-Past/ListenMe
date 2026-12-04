@@ -1,0 +1,31 @@
+{
+  "name": "listenme",
+  "version": "1.0.0",
+  "description": "ListenMe: voice AI (S3 Pro TTS + transcribe-stream-2 STT) for voice agents. Web, Windows and Android.",
+  "main": "electron/main.js",
+  "author": "ListenMe",
+  "license": "MIT",
+  "scripts": {
+    "web": "npx serve www -l 5173",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win --x64",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "app.listenme.desktop",
+    "productName": "ListenMe",
+    "files": ["electron/**", "www/**", "package.json"],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
